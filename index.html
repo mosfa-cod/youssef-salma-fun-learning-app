@@ -1,0 +1,654 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>يوسف وسلمى - التعلم المرح</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- النجوم -->
+    <div class="stars" id="starsContainer"></div>
+    <!-- العناصر العائمة -->
+    <div class="floating-elements" id="floatingElements"></div>
+    <!-- الخلفية المتحركة -->
+    <div class="flower">🌸</div>
+    <div class="flower">🌺</div>
+    <div class="flower">🌼</div>
+    <div class="flower">🌻</div>
+    <div class="flower">🌷</div>
+    <div class="flower">🌹</div>
+    <div class="flower">🌵</div>
+    <div class="flower">🦋</div>
+    <!-- أزرار التبديل -->
+    <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙</button>
+    <button class="language-toggle" onclick="toggleLanguage()" id="langBtn">EN</button>
+    <button class="sound-toggle" onclick="toggleSound()" id="soundBtn">🔊</button>
+    <div class="container">
+        <!-- الشاشة الرئيسية -->
+        <div id="homeScreen">
+            <header>
+                <h1 class="logo" data-ar="🎓 يوسف وسلمى - التعلم المرح" data-en="🎓 Youssef & Salma - Fun Learning">🎓 يوسف وسلمى - التعلم المرح</h1>
+                <p class="subtitle" data-ar="اكتشف عالم المعرفة مع أصدقائك المفضلين" data-en="Discover the world of knowledge with your favorite friends">اكتشف عالم المعرفة مع أصدقائك المفضلين</p>
+            </header>
+            <!-- الشخصيات -->
+            <div class="characters">
+                <div class="character" onclick="selectCharacter('youssef')">
+                    <div class="character-img youssef-img">👦</div>
+                    <div class="character-name" data-ar="يوسف" data-en="Youssef">يوسف</div>
+                    <div class="character-desc" data-ar="محب للرياضيات والعلوم" data-en="Loves Math & Science">محب للرياضيات والعلوم</div>
+                </div>
+                <div class="character" onclick="selectCharacter('salma')">
+                    <div class="character-img salma-img">👧</div>
+                    <div class="character-name" data-ar="سلمى" data-en="Salma">سلمى</div>
+                    <div class="character-desc" data-ar="محبة للغات والفنون" data-en="Loves Languages & Arts">محبة للغات والفنون</div>
+                </div>
+            </div>
+            <!-- الألعاب -->
+            <div class="games-grid">
+                <div class="game-card" onclick="startGame('letters')">
+                    <span class="game-icon">🔤</span>
+                    <div class="game-title" data-ar="لعبة الحروف" data-en="Letters Game">لعبة الحروف</div>
+                    <div class="game-desc" data-ar="تعلم الحروف العربية والإنجليزية بطريقة مرحة وتفاعلية" data-en="Learn Arabic and English letters in a fun and interactive way">تعلم الحروف العربية والإنجليزية بطريقة مرحة وتفاعلية</div>
+                </div>
+                <div class="game-card" onclick="startGame('numbers')">
+                    <span class="game-icon">🔢</span>
+                    <div class="game-title" data-ar="لعبة الأرقام" data-en="Numbers Game">لعبة الأرقام</div>
+                    <div class="game-desc" data-ar="اكتشف عالم الأرقام والحساب والرياضيات الممتعة" data-en="Discover the world of numbers, calculations and fun mathematics">اكتشف عالم الأرقام والحساب والرياضيات الممتعة</div>
+                </div>
+                <div class="game-card" onclick="startGame('geography')">
+                    <span class="game-icon">🌍</span>
+                    <div class="game-title" data-ar="لعبة الجغرافيا" data-en="Geography Game">لعبة الجغرافيا</div>
+                    <div class="game-desc" data-ar="استكشف دول وعواصم ومحيطات وقارات العالم" data-en="Explore countries, capitals, oceans and continents of the world">استكشف دول وعواصم ومحيطات وقارات العالم</div>
+                </div>
+                <div class="game-card" onclick="startGame('science')">
+                    <span class="game-icon">🔬</span>
+                    <div class="game-title" data-ar="لعبة العلوم" data-en="Science Game">لعبة العلوم</div>
+                    <div class="game-desc" data-ar="اكتشف أسرار الطبيعة والكون والعلوم المذهلة" data-en="Discover the secrets of nature, universe and amazing sciences">اكتشف أسرار الطبيعة والكون والعلوم المذهلة</div>
+                </div>
+                <div class="game-card" onclick="startGame('animals')">
+                    <span class="game-icon">🦁</span>
+                    <div class="game-title" data-ar="عالم الحيوانات" data-en="Animal World">عالم الحيوانات</div>
+                    <div class="game-desc" data-ar="تعرف على الحيوانات وأصواتها وبيئاتها المختلفة" data-en="Learn about animals, their sounds and different habitats">تعرف على الحيوانات وأصواتها وبيئاتها المختلفة</div>
+                </div>
+                <div class="game-card" onclick="startGame('colors')">
+                    <span class="game-icon">🎨</span>
+                    <div class="game-title" data-ar="عالم الألوان" data-en="Colors World">عالم الألوان</div>
+                    <div class="game-desc" data-ar="اكتشف الألوان الجميلة وتعلم مزجها وتكوينها" data-en="Discover beautiful colors and learn to mix and form them">اكتشف الألوان الجميلة وتعلم مزجها وتكوينها</div>
+                </div>
+            </div>
+        </div>
+        <!-- شاشة اللعبة -->
+        <div id="gameScreen" class="game-screen">
+            <button class="back-btn" onclick="backToHome()" data-ar="🏠 العودة للرئيسية" data-en="🏠 Back to Home">🏠 العودة للرئيسية</button>
+            <div class="score-board">
+                <div class="score-item">
+                    <span data-ar="النقاط:" data-en="Score:">النقاط:</span>
+                    <span id="score">0</span>
+                </div>
+                <div class="score-item">
+                    <span data-ar="السؤال:" data-en="Question:">السؤال:</span>
+                    <span id="questionNumber">1</span>
+                </div>
+                <div class="score-item">
+                    <span data-ar="المستوى:" data-en="Level:">المستوى:</span>
+                    <span id="level">1</span>
+                </div>
+            </div>
+            <div class="question-card">
+                <div id="currentQuestion" class="question"></div>
+                <div id="questionAnswers" class="answers"></div>
+            </div>
+            <div class="progress-container">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+            <div id="finalScoreCard" class="final-score">
+                <h2 data-ar="🎉 أحسنت!" data-en="🎉 Well Done!">🎉 أحسنت!</h2>
+                <div id="finalScoreText"></div>
+                <button class="restart-btn" onclick="restartGame()" data-ar="🔄 العب مرة أخرى" data-en="🔄 Play Again">🔄 العب مرة أخرى</button>
+                <button class="restart-btn" onclick="backToHome()" data-ar="🏠 العودة للرئيسية" data-en="🏠 Back to Home">🏠 العودة للرئيسية</button>
+            </div>
+        </div>
+    </div>
+    <!-- عنصر لانفجار الورود -->
+    <div class="flower-explosion" id="flowerExplosion"></div>
+    <script>
+        // البيانات التعليمية المحسنة
+        const gameData = {
+            letters: {
+                ar: [
+                    { q: "ما هو الحرف الأول في كلمة 'تفاحة'؟", a: ["أ", "ت", "ف"], correct: 1 },
+                    { q: "ما هو الحرف الأخير في كلمة 'مدرسة'؟", a: ["س", "ة", "د"], correct: 1 },
+                    { q: "كم عدد حروف كلمة 'كتاب'؟", a: ["3", "4", "5"], correct: 1 },
+                    { q: "أي حرف يأتي بعد حرف 'ب'؟", a: ["أ", "ت", "ج"], correct: 2 },
+                    { q: "ما هو الحرف المتحرك في كلمة 'قَلَم'؟", a: ["الفتحة", "الكسرة", "الضمة"], correct: 0 },
+                    { q: "أي كلمة تبدأ بحرف 'ش'؟", a: ["سمك", "شمس", "قمر"], correct: 1 },
+                    { q: "ما عدد الحروف الأبجدية العربية؟", a: ["26", "28", "30"], correct: 1 },
+                    { q: "أي حرف يشبه حرف 'ب' ولكن بثلاث نقاط؟", a: ["ت", "ث", "ن"], correct: 1 },
+                    { q: "ما هو الحرف الذي يكتب تحت السطر؟", a: ["د", "ر", "ج"], correct: 2 },
+                    { q: "أي كلمة تحتوي على حرف مشدد؟", a: ["بيت", "مُدرِّس", "طائر"], correct: 1 },
+                    { q: "ما هو حرف المد في كلمة 'باب'؟", a: ["الباء", "الألف", "لا يوجد"], correct: 1 },
+                    { q: "كم نقطة في حرف 'ي'؟", a: ["نقطة واحدة", "نقطتان", "ثلاث نقاط"], correct: 1 },
+                    { q: "أي من هذه الكلمات تبدأ بحرف شمسي؟", a: ["شمس", "قمر", "بيت"], correct: 0 },
+                    { q: "ما هو جمع كلمة 'كتاب'؟", a: ["كتب", "كتابات", "كتاب"], correct: 0 },
+                    { q: "أي حرف لا يوصل بما بعده؟", a: ["ب", "د", "س"], correct: 1 }
+                ],
+                en: [
+                    { q: "What is the first letter of 'Apple'?", a: ["A", "P", "L"], correct: 0 },
+                    { q: "How many letters in 'CAT'?", a: ["2", "3", "4"], correct: 1 },
+                    { q: "Which letter comes after 'M'?", a: ["L", "N", "O"], correct: 1 },
+                    { q: "What is the last letter of 'BOOK'?", a: ["O", "K", "B"], correct: 1 },
+                    { q: "Which is a vowel?", a: ["B", "E", "F"], correct: 1 },
+                    { q: "How many vowels in English?", a: ["4", "5", "6"], correct: 1 },
+                    { q: "Which letter is silent in 'KNEE'?", a: ["K", "N", "E"], correct: 0 },
+                    { q: "What comes before 'Q'?", a: ["O", "P", "R"], correct: 1 },
+                    { q: "Which word starts with 'TH'?", a: ["Cat", "The", "Hat"], correct: 1 },
+                    { q: "How many letters in the alphabet?", a: ["25", "26", "27"], correct: 1 },
+                    { q: "Which letter is both vowel and consonant?", a: ["X", "Y", "Z"], correct: 1 },
+                    { q: "What sound does 'PH' make?", a: ["P", "F", "PH"], correct: 1 },
+                    { q: "Which is a double letter word?", a: ["Book", "Tree", "Ball"], correct: 2 },
+                    { q: "What is the 10th letter?", a: ["I", "J", "K"], correct: 1 },
+                    { q: "Which letter can be a word?", a: ["A", "B", "C"], correct: 0 }
+                ]
+            },
+            numbers: {
+                ar: [
+                    { q: "كم هو 5 + 3؟", a: ["7", "8", "9"], correct: 1 },
+                    { q: "ما هو العدد الذي يأتي بعد 10؟", a: ["9", "11", "12"], correct: 1 },
+                    { q: "كم عدد أصابع اليد الواحدة؟", a: ["4", "5", "6"], correct: 1 },
+                    { q: "ما هو نصف العدد 20؟", a: ["5", "10", "15"], correct: 1 },
+                    { q: "كم عدد أيام الأسبوع؟", a: ["6", "7", "8"], correct: 1 },
+                    { q: "ما هو 10 - 4؟", a: ["5", "6", "7"], correct: 1 },
+                    { q: "كم عدد الفصول في السنة؟", a: ["3", "4", "5"], correct: 1 },
+                    { q: "ما هو 3 × 3؟", a: ["6", "8", "9"], correct: 2 },
+                    { q: "كم عدد ساعات اليوم؟", a: ["12", "24", "36"], correct: 1 },
+                    { q: "ما هو العدد الزوجي؟", a: ["3", "4", "5"], correct: 1 },
+                    { q: "كم هو 15 ÷ 3؟", a: ["4", "5", "6"], correct: 1 },
+                    { q: "ما هو مربع العدد 4؟", a: ["8", "12", "16"], correct: 2 },
+                    { q: "كم عدد أشهر السنة؟", a: ["10", "11", "12"], correct: 2 },
+                    { q: "ما هو 7 × 2؟", a: ["12", "14", "16"], correct: 1 },
+                    { q: "كم عدد الأرقام من 1 إلى 100؟", a: ["99", "100", "101"], correct: 1 }
+                ],
+                en: [
+                    { q: "What is 7 + 2?", a: ["8", "9", "10"], correct: 1 },
+                    { q: "How many sides does a triangle have?", a: ["2", "3", "4"], correct: 1 },
+                    { q: "What is 15 - 8?", a: ["6", "7", "8"], correct: 1 },
+                    { q: "How many months in a year?", a: ["10", "11", "12"], correct: 2 },
+                    { q: "What is 4 × 2?", a: ["6", "7", "8"], correct: 2 },
+                    { q: "Which is an odd number?", a: ["2", "4", "5"], correct: 2 },
+                    { q: "What is 20 ÷ 4?", a: ["4", "5", "6"], correct: 1 },
+                    { q: "How many wheels does a car have?", a: ["2", "3", "4"], correct: 2 },
+                    { q: "What comes after 99?", a: ["98", "100", "101"], correct: 1 },
+                    { q: "What is half of 16?", a: ["6", "7", "8"], correct: 2 },
+                    { q: "How many zeros in 1000?", a: ["2", "3", "4"], correct: 1 },
+                    { q: "What is 6 + 6?", a: ["11", "12", "13"], correct: 1 },
+                    { q: "Which is the smallest?", a: ["0.1", "0.01", "0.001"], correct: 2 },
+                    { q: "What is 9 × 9?", a: ["72", "81", "90"], correct: 1 },
+                    { q: "How many minutes in an hour?", a: ["50", "60", "70"], correct: 1 }
+                ]
+            },
+            geography: {
+                ar: [
+                    { q: "ما هي عاصمة مصر؟", a: ["الإسكندرية", "القاهرة", "أسوان"], correct: 1 },
+                    { q: "في أي قارة تقع مصر؟", a: ["آسيا", "أفريقيا", "أوروبا"], correct: 1 },
+                    { q: "ما هي عاصمة السعودية؟", a: ["جدة", "الرياض", "مكة"], correct: 1 },
+                    { q: "أي محيط الأكبر؟", a: ["الهادي", "الأطلسي", "الهندي"], correct: 0 },
+                    { q: "كم قارة في العالم؟", a: ["5", "6", "7"], correct: 2 },
+                    { q: "ما هي أطول نهر في العالم؟", a: ["النيل", "الأمازون", "المسيسيبي"], correct: 0 },
+                    { q: "ما هي عاصمة فرنسا؟", a: ["لندن", "باريس", "برلين"], correct: 1 },
+                    { q: "أي دولة تشتهر بالأهرام؟", a: ["مصر", "العراق", "سوريا"], correct: 0 },
+                    { q: "ما هي أكبر صحراء في العالم؟", a: ["كالاهاري", "الصحراء الكبرى", "جوبي"], correct: 1 },
+                    { q: "كم عدد دول العالم تقريباً؟", a: ["150", "195", "250"], correct: 1 },
+                    { q: "ما هي أصغر دولة في العالم؟", a: ["موناكو", "الفاتيكان", "مالطا"], correct: 1 },
+                    { q: "أي بحر يفصل بين أوروبا وأفريقيا؟", a: ["الأحمر", "المتوسط", "العربي"], correct: 1 },
+                    { q: "ما هي عاصمة اليابان؟", a: ["أوساكا", "طوكيو", "كيوتو"], correct: 1 },
+                    { q: "أي جبل الأعلى في العالم؟", a: ["كليمنجارو", "إيفرست", "الألب"], correct: 1 },
+                    { q: "كم عدد المحيطات؟", a: ["4", "5", "6"], correct: 1 }
+                ],
+                en: [
+                    { q: "What is the capital of USA?", a: ["New York", "Washington DC", "Chicago"], correct: 1 },
+                    { q: "Which is the largest continent?", a: ["Africa", "Asia", "Europe"], correct: 1 },
+                    { q: "How many oceans are there?", a: ["3", "4", "5"], correct: 1 },
+                    { q: "What is the smallest country?", a: ["Monaco", "Vatican", "Malta"], correct: 1 },
+                    { q: "Which mountain is the highest?", a: ["K2", "Everest", "Kilimanjaro"], correct: 1 },
+                    { q: "What is the capital of Japan?", a: ["Osaka", "Tokyo", "Kyoto"], correct: 1 },
+                    { q: "Which country has pyramids?", a: ["Egypt", "Mexico", "Both"], correct: 2 },
+                    { q: "What is the longest river?", a: ["Amazon", "Nile", "Mississippi"], correct: 1 },
+                    { q: "Which is the hottest continent?", a: ["Asia", "Africa", "Australia"], correct: 1 },
+                    { q: "How many countries in Africa?", a: ["44", "54", "64"], correct: 1 },
+                    { q: "What is the largest ocean?", a: ["Atlantic", "Pacific", "Indian"], correct: 1 },
+                    { q: "Which desert is the largest?", a: ["Sahara", "Gobi", "Kalahari"], correct: 0 },
+                    { q: "What is the capital of Australia?", a: ["Sydney", "Canberra", "Melbourne"], correct: 1 },
+                    { q: "Which river is the longest in Europe?", a: ["Thames", "Volga", "Danube"], correct: 1 },
+                    { q: "How many time zones are there?", a: ["12", "24", "36"], correct: 1 }
+                ]
+            },
+            science: {
+                ar: [
+                    { q: "كم عدد كواكب النظام الشمسي؟", a: ["7", "8", "9"], correct: 1 },
+                    { q: "أي غاز نتنفسه؟", a: ["النيتروجين", "الأكسجين", "الكربون"], correct: 1 },
+                    { q: "ما هو أسرع حيوان في العالم؟", a: ["الفهد", "الغزال", "الأسد"], correct: 0 },
+                    { q: "من أي مادة تتكون العظام؟", a: ["الحديد", "الكالسيوم", "البروتين"], correct: 1 },
+                    { q: "كم عدد ألوان قوس قزح؟", a: ["5", "6", "7"], correct: 2 },
+                    { q: "ما هو أقرب كوكب للشمس؟", a: ["الزهرة", "عطارد", "المريخ"], correct: 1 },
+                    { q: "كم عدد حواس الإنسان؟", a: ["4", "5", "6"], correct: 1 },
+                    { q: "ما هو الماء بالصيغة الكيميائية؟", a: ["H2O", "CO2", "O2"], correct: 0 },
+                    { q: "في أي فصل تهاجر الطيور؟", a: ["الربيع", "الصيف", "الخريف"], correct: 2 },
+                    { q: "ما هو أكبر عضو في جسم الإنسان؟", a: ["الكبد", "الرئة", "الجلد"], correct: 2 },
+                    { q: "كم عدد الأسنان عند الإنسان البالغ؟", a: ["28", "32", "36"], correct: 1 },
+                    { q: "ما هو مصدر الضوء الطبيعي؟", a: ["القمر", "الشمس", "النجوم"], correct: 1 },
+                    { q: "أي حيوان يغير لونه؟", a: ["الضفدع", "الحرباء", "السمكة"], correct: 1 },
+                    { q: "كم يوماً يستغرق دوران الأرض حول الشمس؟", a: ["360", "365", "370"], correct: 1 },
+                    { q: "ما هو الغاز الذي تخرجه النباتات؟", a: ["الأكسجين", "النيتروجين", "الكربون"], correct: 0 }
+                ],
+                en: [
+                    { q: "How many planets in our solar system?", a: ["7", "8", "9"], correct: 1 },
+                    { q: "What do we breathe in?", a: ["Carbon", "Oxygen", "Nitrogen"], correct: 1 },
+                    { q: "What is the fastest animal?", a: ["Cheetah", "Lion", "Tiger"], correct: 0 },
+                    { q: "How many colors in a rainbow?", a: ["5", "6", "7"], correct: 2 },
+                    { q: "What is closest planet to sun?", a: ["Venus", "Mercury", "Mars"], correct: 1 },
+                    { q: "How many senses do humans have?", a: ["4", "5", "6"], correct: 1 },
+                    { q: "What is water's chemical formula?", a: ["H2O", "CO2", "O2"], correct: 0 },
+                    { q: "Which season do birds migrate?", a: ["Spring", "Summer", "Fall"], correct: 2 },
+                    { q: "What is the largest organ?", a: ["Liver", "Lung", "Skin"], correct: 2 },
+                    { q: "How many teeth in adults?", a: ["28", "32", "36"], correct: 1 },
+                    { q: "What is natural light source?", a: ["Moon", "Sun", "Stars"], correct: 1 },
+                    { q: "Which animal changes color?", a: ["Frog", "Chameleon", "Fish"], correct: 1 },
+                    { q: "Days for Earth to orbit sun?", a: ["360", "365", "370"], correct: 1 },
+                    { q: "What gas do plants release?", a: ["Oxygen", "Nitrogen", "Carbon"], correct: 0 },
+                    { q: "How many bones in human body?", a: ["196", "206", "216"], correct: 1 }
+                ]
+            },
+            animals: {
+                ar: [
+                    { q: "ما هو صوت الأسد؟", a: ["عواء", "زئير", "نباح"], correct: 1 },
+                    { q: "أي حيوان يعيش في القطب الشمالي؟", a: ["البطريق", "الدب القطبي", "الفقمة"], correct: 1 },
+                    { q: "كم عدد أرجل العنكبوت؟", a: ["6", "8", "10"], correct: 1 },
+                    { q: "ما هو أكبر حيوان في العالم؟", a: ["الفيل", "الحوت الأزرق", "القرش"], correct: 1 },
+                    { q: "أي حيوان ينام واقفاً؟", a: ["البقرة", "الحصان", "الغزال"], correct: 1 },
+                    { q: "ما هو الحيوان الذي لا يشرب الماء؟", a: ["الإبل", "الكوالا", "الخفاش"], correct: 1 },
+                    { q: "أي طائر لا يستطيع الطيران؟", a: ["البطريق", "النعامة", "كلاهما"], correct: 2 },
+                    { q: "ما هو أذكى حيوان بحري؟", a: ["القرش", "الدولفين", "الحوت"], correct: 1 },
+                    { q: "كم عدد قلوب الأخطبوط؟", a: ["1", "2", "3"], correct: 2 },
+                    { q: "أي حيوان يمكنه العيش بلا ماء أطول فترة؟", a: ["الإبل", "الكنغر", "الفأر"], correct: 0 },
+                    { q: "ما هو الحيوان الذي يضع البيض ويرضع؟", a: ["الضفدع", "الدلدل", "التماسيح"], correct: 1 },
+                    { q: "أي حيوان له أطول عنق؟", a: ["الزرافة", "النعامة", "البجعة"], correct: 0 },
+                    { q: "كم عدد أسنان التمساح؟", a: ["40", "60", "80"], correct: 1 },
+                    { q: "أي حيوان يرى بالألوان؟", a: ["الكلب", "القط", "القرد"], correct: 2 },
+                    { q: "ما هو أصغر طائر في العالم؟", a: ["العصفور", "الطنان", "البلبل"], correct: 1 }
+                ],
+                en: [
+                    { q: "What sound does a lion make?", a: ["Howl", "Roar", "Bark"], correct: 1 },
+                    { q: "Which animal lives in Arctic?", a: ["Penguin", "Polar bear", "Seal"], correct: 1 },
+                    { q: "How many legs does spider have?", a: ["6", "8", "10"], correct: 1 },
+                    { q: "What is the largest animal?", a: ["Elephant", "Blue whale", "Shark"], correct: 1 },
+                    { q: "Which animal sleeps standing?", a: ["Cow", "Horse", "Deer"], correct: 1 },
+                    { q: "Which animal doesn't drink water?", a: ["Camel", "Koala", "Bat"], correct: 1 },
+                    { q: "Which bird cannot fly?", a: ["Penguin", "Ostrich", "Both"], correct: 2 },
+                    { q: "What is smartest sea animal?", a: ["Shark", "Dolphin", "Whale"], correct: 1 },
+                    { q: "How many hearts does octopus have?", a: ["1", "2", "3"], correct: 2 },
+                    { q: "Which animal can live longest without water?", a: ["Camel", "Kangaroo", "Mouse"], correct: 0 },
+                    { q: "Which animal lays eggs and nurses?", a: ["Frog", "Platypus", "Crocodile"], correct: 1 },
+                    { q: "Which animal has longest neck?", a: ["Giraffe", "Ostrich", "Swan"], correct: 0 },
+                    { q: "How many teeth does crocodile have?", a: ["40", "60", "80"], correct: 1 },
+                    { q: "Which animal sees in colors?", a: ["Dog", "Cat", "Monkey"], correct: 2 },
+                    { q: "What is smallest bird?", a: ["Sparrow", "Hummingbird", "Robin"], correct: 1 }
+                ]
+            },
+            colors: {
+                ar: [
+                    { q: "ما هو اللون الذي ينتج من خلط الأحمر والأصفر؟", a: ["البرتقالي", "البنفسجي", "الأخضر"], correct: 0 },
+                    { q: "كم عدد الألوان الأساسية؟", a: ["2", "3", "4"], correct: 1 },
+                    { q: "ما لون الشمس؟", a: ["أحمر", "أصفر", "برتقالي"], correct: 1 },
+                    { q: "أي لون يرمز للسلام؟", a: ["الأبيض", "الأزرق", "الأخضر"], correct: 0 },
+                    { q: "ما لون البحر؟", a: ["أخضر", "أزرق", "رمادي"], correct: 1 },
+                    { q: "أي لون ينتج من خلط الأزرق والأصفر؟", a: ["البنفسجي", "الأخضر", "البرتقالي"], correct: 1 },
+                    { q: "ما لون التفاح الناضج؟", a: ["أخضر", "أحمر", "أصفر"], correct: 1 },
+                    { q: "أي لون أكثر دفئاً؟", a: ["الأزرق", "الأحمر", "البنفسجي"], correct: 1 },
+                    { q: "ما لون الثلج؟", a: ["أبيض", "شفاف", "أزرق"], correct: 0 },
+                    { q: "أي لون يمتص الحرارة أكثر؟", a: ["الأبيض", "الأسود", "الرمادي"], correct: 1 },
+                    { q: "ما لون العشب الطبيعي؟", a: ["أخضر", "أصفر", "بني"], correct: 0 },
+                    { q: "كم لون في قوس قزح؟", a: ["5", "6", "7"], correct: 2 },
+                    { q: "ما هو اللون المحايد؟", a: ["الأحمر", "الرمادي", "الأزرق"], correct: 1 },
+                    { q: "أي لون يجعل الغرفة تبدو أكبر؟", a: ["الأسود", "الأبيض", "الأحمر"], correct: 1 },
+                    { q: "ما لون الذهب؟", a: ["أصفر", "برتقالي", "بني"], correct: 0 }
+                ],
+                en: [
+                    { q: "What color do you get from red + yellow?", a: ["Orange", "Purple", "Green"], correct: 0 },
+                    { q: "How many primary colors are there?", a: ["2", "3", "4"], correct: 1 },
+                    { q: "What color is the sun?", a: ["Red", "Yellow", "Orange"], correct: 1 },
+                    { q: "Which color symbolizes peace?", a: ["White", "Blue", "Green"], correct: 0 },
+                    { q: "What color is the sea?", a: ["Green", "Blue", "Gray"], correct: 1 },
+                    { q: "What color do you get from blue + yellow?", a: ["Purple", "Green", "Orange"], correct: 1 },
+                    { q: "What color is a ripe apple?", a: ["Green", "Red", "Yellow"], correct: 1 },
+                    { q: "Which is a warm color?", a: ["Blue", "Red", "Purple"], correct: 1 },
+                    { q: "What color is snow?", a: ["White", "Clear", "Blue"], correct: 0 },
+                    { q: "Which color absorbs more heat?", a: ["White", "Black", "Gray"], correct: 1 },
+                    { q: "What color is natural grass?", a: ["Green", "Yellow", "Brown"], correct: 0 },
+                    { q: "How many colors in rainbow?", a: ["5", "6", "7"], correct: 2 },
+                    { q: "What is a neutral color?", a: ["Red", "Gray", "Blue"], correct: 1 },
+                    { q: "Which color makes room look bigger?", a: ["Black", "White", "Red"], correct: 1 },
+                    { q: "What color is gold?", a: ["Yellow", "Orange", "Brown"], correct: 0 }
+                ]
+            }
+        };
+
+        // المتغيرات العامة
+        let currentGame = '';
+        let currentLanguage = 'ar';
+        let selectedCharacter = '';
+        let score = 0;
+        let currentQuestionIndex = 0;
+        let questions = [];
+        let totalQuestions = 15;
+        let level = 1;
+        let soundEnabled = true; // متغير لحالة الصوت
+
+        // دوال التبديل
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const themeBtn = document.getElementById('themeBtn');
+            themeBtn.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+        }
+
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'ar' ? 'en' : 'ar';
+            const langBtn = document.getElementById('langBtn');
+            langBtn.textContent = currentLanguage === 'ar' ? 'EN' : 'AR';
+            updateTexts();
+        }
+
+        // دالة تبديل الصوت
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const soundBtn = document.getElementById('soundBtn');
+            soundBtn.textContent = soundEnabled ? '🔊' : '🔇';
+        }
+
+        function updateTexts() {
+            document.querySelectorAll('[data-ar]').forEach(el => {
+                el.textContent = currentLanguage === 'ar' ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+            });
+        }
+
+        // دوال التحكم في الشاشات
+        function selectCharacter(character) {
+            selectedCharacter = character;
+            // يمكن إضافة تأثيرات أو رسائل هنا
+        }
+
+        function startGame(gameType) {
+            if (!selectedCharacter) {
+                alert(currentLanguage === 'ar' ? 'الرجاء اختيار شخصية أولاً!' : 'Please select a character first!');
+                return;
+            }
+            currentGame = gameType;
+            score = 0;
+            currentQuestionIndex = 0;
+            level = 1;
+            // احصل على الأسئلة بناءً على اللعبة واللغة
+            questions = [...gameData[gameType][currentLanguage]];
+            // خلط الأسئلة
+            shuffleArray(questions);
+            // قصر الأسئلة على 10
+            questions = questions.slice(0, 10);
+            totalQuestions = questions.length;
+
+            document.getElementById('homeScreen').style.display = 'none';
+            document.getElementById('gameScreen').style.display = 'block';
+            updateScore();
+            showQuestion();
+        }
+
+        function backToHome() {
+            document.getElementById('gameScreen').style.display = 'none';
+            document.getElementById('homeScreen').style.display = 'block';
+            document.getElementById('finalScoreCard').style.display = 'none';
+        }
+
+        function restartGame() {
+            startGame(currentGame);
+        }
+
+        // دوال اللعبة
+        function showQuestion() {
+            if (currentQuestionIndex >= questions.length) {
+                showFinalScore();
+                return;
+            }
+
+            const questionData = questions[currentQuestionIndex];
+            document.getElementById('currentQuestion').textContent = questionData.q;
+            document.getElementById('questionNumber').textContent = currentQuestionIndex + 1;
+            document.getElementById('level').textContent = level;
+
+            const answersContainer = document.getElementById('questionAnswers');
+            answersContainer.innerHTML = '';
+
+            // خلط الإجابات
+            const answers = [...questionData.a];
+            shuffleArray(answers);
+
+            answers.forEach((answer, index) => {
+                const button = document.createElement('button');
+                button.className = 'answer-btn';
+                button.textContent = answer;
+                button.onclick = () => checkAnswer(answer, questionData.a[questionData.correct], button);
+                answersContainer.appendChild(button);
+            });
+
+            // تحديث شريط التقدم
+            const progressPercent = ((currentQuestionIndex) / totalQuestions) * 100;
+            document.getElementById('progressBar').style.width = progressPercent + '%';
+        }
+
+        // دالة لتشغيل الصوت
+        function playSound(type) {
+            if (!soundEnabled) return; // لا تشغل الصوت إذا كان مغلقًا
+
+            let audio;
+            if (type === 'correct') {
+                // صوت إجابة صحيحة (نغمة صاعدة)
+                audio = new Audio("data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFfHd5eXp9gIeMkZSTkY6Mi4uMjY6QkpSWmJqcnZ6foKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr/AwcLDxMXGx8jJysvMzc7P0NHS09TV1tfY2drb3N3e3+Dh4uPk5ebn6Onq6+zt7u/w8fLz9PX29/j5+vv8/f7/AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/wABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj9AQUJDREVGR0hJSktMTU5PUFFSU1RVVldYWVpbXF1eX2BhYmNkZWZnaGlqa2xtbm9wcXJzdHV2d3h5ent8fX5/gIGCg4SFhoeIiYqLjI2Oj5CRkpOUlZaXmJmam5ydnp+goaKjpKWmp6ipqqusra6vsLGys7S1tre4ubq7vL2+v8DBwsPExcbHyMnKy8zNzs/Q0dLT1NXW19jZ2tvc3d7f4OHi4+Tl5ufo6err7O3u7/Dx8vP09fb3+Pn6+/z9/v8A");
+            } else if (type === 'incorrect') {
+                // صوت إجابة خاطئة (نغمة نازلة)
+                audio = new Audio("data:audio/wav;base64,UklGRlwGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQYGAAB9fX5/gIGCg4SFhoeIiYqLjI2Oj5CRkpOUlZaXmJmam5ydnp+goaKjpKWmp6ipqqusra6vsLGys7S1tre4ubq7vL2+v8DBwsPExcbHyMnKy8zNzs/Q0dLT1NXW19jZ2tvc3d7f4OHi4+Tl5ufo6err7O3u7/Dx8vP09fb3+Pn6+/z9/v8A");
+            } else if (type === 'celebration') {
+                // صوت احتفال (نغمة قصيرة ممتعة)
+                audio = new Audio("data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAA");
+            }
+            if (audio) {
+                audio.play().catch(e => console.log("Error playing sound:", e));
+            }
+        }
+
+        // دالة لتشغيل نص تشجيعي صوتي
+        function speakText(text) {
+            if (!soundEnabled || !('speechSynthesis' in window)) return;
+
+            // إيقاف أي كلام قيد التشغيل
+            window.speechSynthesis.cancel();
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = currentLanguage === 'ar' ? 'ar-SA' : 'en-US';
+            utterance.rate = 0.9; // سرعة الكلام
+            utterance.pitch = 1.1; // درجة الصوت
+            utterance.volume = 1; // مستوى الصوت
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+
+        // دالة لإنشاء انفجار من الورود
+        function createFlowerExplosion() {
+            const explosionContainer = document.getElementById('flowerExplosion');
+            explosionContainer.innerHTML = ''; // مسح أي انفجارات سابقة
+
+            const flowerTypes = ['🌸', '🌺', '🌼', '🌻', '🌷', '🌹', '💐', '🎊', '🎉', '✨'];
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+
+            for (let i = 0; i < 50; i++) { // إنشاء 50 وردة
+                const flower = document.createElement('div');
+                flower.className = 'exploding-flower';
+                flower.textContent = flowerTypes[Math.floor(Math.random() * flowerTypes.length)];
+
+                // تحديد موقع البداية (وسط الشاشة)
+                flower.style.left = `${centerX}px`;
+                flower.style.top = `${centerY}px`;
+
+                // تحديد اتجاه الحركة العشوائي
+                const angle = Math.random() * Math.PI * 2; // زاوية عشوائية بالراديان
+                const distance = 100 + Math.random() * 200; // مسافة عشوائية
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+
+                // تعيين المتغيرات المخصصة للرسوم المتحركة
+                flower.style.setProperty('--tx', `${tx}px`);
+                flower.style.setProperty('--ty', `${ty}px`);
+
+                // تعيين حجم عشوائي
+                const size = 1 + Math.random() * 2;
+                flower.style.fontSize = `${size}rem`;
+
+                explosionContainer.appendChild(flower);
+            }
+        }
+
+
+        function checkAnswer(selectedAnswer, correctAnswer, buttonElement) {
+            const buttons = document.querySelectorAll('.answer-btn');
+            buttons.forEach(btn => btn.disabled = true); // تعطيل الأزرار
+
+            if (selectedAnswer === correctAnswer) {
+                buttonElement.classList.add('correct');
+                score += 10;
+                showCelebration('🎉');
+                playSound('correct'); // تشغيل صوت الإجابة الصحيحة
+
+                // تشغيل عبارة تشجيعية صوتية عشوائية
+                const correctMessagesAr = ["أحسنت!", "رائع!", "ممتاز!", "أحسنتِ جداً!", "عملتِ بشكل رائع!"];
+                const correctMessagesEn = ["Well done!", "Great!", "Excellent!", "Amazing!", "Fantastic!"];
+                const messages = currentLanguage === 'ar' ? correctMessagesAr : correctMessagesEn;
+                const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                speakText(randomMessage);
+
+                // إنشاء انفجار من الورود
+                createFlowerExplosion();
+
+            } else {
+                buttonElement.classList.add('incorrect');
+                // تمييز الإجابة الصحيحة
+                buttons.forEach(btn => {
+                    if (btn.textContent === correctAnswer) {
+                        btn.classList.add('correct');
+                    }
+                });
+                showCelebration('❌');
+                playSound('incorrect'); // تشغيل صوت الإجابة الخاطئة
+
+                // تشغيل عبارة تشجيعية عند الخطأ
+                const incorrectMessagesAr = ["حاول مرة أخرى!", "أنت تستطيع!", "لا بأس، المهم التعلم!"];
+                const incorrectMessagesEn = ["Try again!", "You can do it!", "It's okay, keep learning!"];
+                const messages = currentLanguage === 'ar' ? incorrectMessagesAr : incorrectMessagesEn;
+                const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                speakText(randomMessage);
+            }
+
+            updateScore();
+
+            // الانتقال للسؤال التالي بعد تأخير
+            setTimeout(() => {
+                currentQuestionIndex++;
+                if (currentQuestionIndex % 5 === 0 && currentQuestionIndex < totalQuestions) {
+                    level++;
+                }
+                showQuestion();
+            }, 2500); // زيادة التأخير قليلاً لرؤية التأثيرات
+        }
+
+        function showFinalScore() {
+            document.getElementById('question-card').style.display = 'none';
+            document.getElementById('finalScoreCard').style.display = 'block';
+            const finalScoreText = document.getElementById('finalScoreText');
+            const message = currentLanguage === 'ar' ?
+                `لقد حصلت على ${score} نقطة من أصل ${totalQuestions * 10}!` :
+                `You scored ${score} out of ${totalQuestions * 10}!`;
+            finalScoreText.textContent = message;
+            
+            // تشغيل صوت احتفال في النهاية
+            playSound('celebration');
+            
+            // تشغيل عبارة تشجيعية نهائية
+            const finalMessagesAr = [`عمل رائع! لقد حصلت على ${score} نقطة!`, "أحسنت، واصل التعلم!"];
+            const finalMessagesEn = [`Great job! You scored ${score} points!`, "Well done, keep learning!"];
+            const messages = currentLanguage === 'ar' ? finalMessagesAr : finalMessagesEn;
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            speakText(randomMessage);
+
+            // إعادة تعيين شريط التقدم
+            document.getElementById('progressBar').style.width = '100%';
+        }
+
+        function updateScore() {
+            document.getElementById('score').textContent = score;
+        }
+
+        function showCelebration(emoji) {
+            const celebration = document.createElement('div');
+            celebration.className = 'celebration';
+            celebration.textContent = emoji;
+            document.body.appendChild(celebration);
+
+            setTimeout(() => {
+                celebration.remove();
+            }, 2000);
+        }
+
+        // دالة لخلط المصفوفات
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        // تهيئة النجوم والعناصر العائمة
+        function initBackground() {
+            const starsContainer = document.getElementById('starsContainer');
+            const floatingElements = document.getElementById('floatingElements');
+
+            // إنشاء النجوم
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.textContent = '✦';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.fontSize = (Math.random() * 10 + 5) + 'px';
+                star.style.animationDelay = Math.random() * 5 + 's';
+                starsContainer.appendChild(star);
+            }
+
+            // إنشاء العناصر العائمة
+            const elements = ['🎈', '🎁', '🌟', '⭐', '🎊', '🎉', '🌸', '🌺', '🌼', '🌻', '🌷', '🌹', '🌵', '🦋'];
+            for (let i = 0; i < 30; i++) { // زيادة عدد العناصر العائمة
+                const element = document.createElement('div');
+                element.className = 'floating-element';
+                element.textContent = elements[Math.floor(Math.random() * elements.length)];
+                element.style.left = Math.random() * 100 + '%';
+                element.style.animationDuration = (Math.random() * 20 + 10) + 's';
+                element.style.animationDelay = Math.random() * 5 + 's';
+                element.style.fontSize = (Math.random() * 20 + 15) + 'px'; // حجم عشوائي
+                floatingElements.appendChild(element);
+            }
+        }
+
+        // تهيئة التطبيق عند تحميل الصفحة
+        window.onload = function() {
+            initBackground();
+            updateTexts();
+        };
+    </script>
+</body>
+</html>
